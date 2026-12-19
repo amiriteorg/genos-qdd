@@ -11,3 +11,7 @@ venv/
 # OS / editor
 .DS_Store
 *.swp
+
+# Training runs (checkpoints, logs)
+sim/train/runs/
+.pytest_cache/

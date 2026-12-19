@@ -1,0 +1,35 @@
+category,item,qty,unit_eur,source,price_status,notes
+actuators,RobStride RS00 QDD (14 N·m peak / 5 rated; 33 rad/s @48 V; 310 g),4,147.00,openelab.dk,verified (session 2026-12),hip_pitch x2 + knee x2
+actuators,RobStride EL05 QDD (6 N·m peak / 1.8 rated; 45 rad/s @48 V; 242 g),6,84.00,openelab.dk,verified (session 2026-12),hip_roll x2 + ankle cranks A/B x4
+actuators,Feetech STS3250 bus servo (4.9 N·m; 74.5 g),2,109.00,feetech reseller (EU),verified (session 2026-12),hip_yaw x2
+actuators,Feetech STS3215-C018 bus servo (2.94 N·m; 55 g),9,28.63,feetech reseller (EU),verified (session 2026-12),shoulder pitch/roll + elbow x2; neck yaw; head pitch; head roll
+compute,NVIDIA Jetson Orin Nano Super developer kit (8 GB),1,408.00,EU distributor,verified (session 2026-12),policy + perception; 7-25 W; in the torso compute bay with the IMU + 30 mm fan
+compute,NVMe SSD 256 GB (M.2 2230/2280),1,30.00,any,estimate,OS + logs
+control,STM32G474 Nucleo-64 (FDCAN x3),1,18.00,Mouser / Farnell,verified (session 2026-12),real-time joint loop; 2 CAN buses (left/right leg)
+control,CAN transceiver modules (TCAN1042 / SN65HVD230),2,5.00,any,estimate,one per leg bus
+control,BNO085 IMU breakout,1,26.00,Adafruit / reseller,verified (session 2026-12),torso IMU
+control,Bus-servo adapter (half-duplex TTL),1,12.00,Waveshare / Feetech,estimate,11 STS servos on one TTL bus
+power,Pololu D36V50F12 12 V 4.5 A buck (servo rail),1,33.00,pololu.com ($35),verified (session 2026-12),STS servos
+power,12-19 V buck for Jetson (>= 30 W; 28-42 V in),1,25.00,any,estimate,Orin Nano dev kit input 9-20 V
+power,XT90-S anti-spark connector pair,1,5.00,any,verified (session 2026-12),dock -> power board (keeps the pack hot-swappable at the dock)
+power,E-stop mushroom switch + 60 V latching relay / BMS enable,1,18.00,any,estimate,on the backpack roll cage; cuts the QDD bus; compute stays up
+power,Wiring: silicone wire 14/18/22 AWG + JST-GH/XT30 + CAN cables,1,40.00,any,estimate,includes 150 g harness allowance in CAD mass
+structure,CF plate 3 mm CNC-cut (thigh x4; shank x4; forearm x2; chest floor) - DXFs in cad/print/dxf,1,120.00,CF cutting service (EU),estimate - quote,11 parts from 2 sheets 300x400
+structure,SLS PA12-CF parts (yaw links; hip yokes; hip cups; feet; neck base; head bracket; shoulder brackets; upper arms; XGT dock),1,220.00,JLC3DP / PCBWay / Shapeways,estimate - quote,from cad/print/genos_q_printed_parts.3mf
+structure,MJF PA12 parts (chest shell; hands),1,120.00,JLC3DP / PCBWay,estimate - quote,dyed or painted off-white
+structure,TPU 95A parts (heel/toe pads; knee caps; pauldron + helmet stripes; ear lights),1,15.00,self-print,estimate,orange
+structure,7075 CNC parts (ankle cranks x4; rods x4; ankle crosses x2; head yoke + pitch/roll horns; e-stop plate),1,185.00,JLCCNC / PCBWay,estimate - quote,anodized orange
+structure,Ti / steel roll pins + ankle cross pins,1,20.00,any,estimate,
+structure,Spherical rod-end bearings M3 (rod ends; 8 pcs),1,20.00,igus igubal / RC suppliers,estimate,ankle rods top + bottom
+structure,Bearings (MR128 thigh/shank idlers; servo idlers),1,15.00,any,estimate,
+structure,Fasteners (M2-M4 stainless; heat-set inserts; threadlocker),1,30.00,any,estimate,
+structure,PC smoke visor (laser-cut 1.5 mm),1,10.00,any,estimate,helmet visor; eye LED bar shows through
+power,Makita BL4025 40Vmax XGT 2.5 Ah (10S; 36 V nominal / 40 V full; ~90 Wh; ~0.71 kg),1,100.00,Makita dealer,estimate - verify,backpack pack; hot-swap; BL4040 4.0 Ah (144 Wh; ~1.0 kg) is the long-runtime option
+power,Makita DC40RA XGT fast charger,1,70.00,Makita dealer,estimate - verify,skip if you already own XGT tools
+power,XGT battery terminal / adapter (3D-printed holder + contacts) in the SLS dock,1,15.00,printables / custom,estimate,UNOFFICIAL adapter - verify contact rating and fit; add bus undervoltage cutoff (~30 V) on the power board
+power,Power distribution board (fuse; precharge; bus voltage/current sense),1,25.00,JLCPCB + parts,estimate,torso floor; 120 g lumped incl. bucks + harness tie-in
+compute,Luxonis OAK-D Lite depth camera (stereo + 13 MP RGB; USB-C; 61 g; 4.5 W max),1,150.00,Luxonis / SparkFun,estimate (US$ ~123-150 historically),in the helmet behind the smoke visor; replaces the IMX219 stereo pair
+compute,30 mm 5 V fan (compute bay intake),1,8.00,any,estimate,behind the chest-armour vent slots
+structure,"MJF PA12 armour, gunmetal (helmet shell; chest armour; pauldrons x2; thigh armour x2; shin guards x2; forearm guards x2; ears)",1,130.00,JLC3DP / PCBWay,estimate - quote,dyed black/gunmetal; from cad/print/genos_q_printed_parts.3mf
+structure,Al 6061 tube 10x1 mm + 3D-printed tees (backpack roll cage + carry handle),1,20.00,any,estimate,~1.6 m tube
+structure,Orange LED strips (eye bar; chest bar) + driver,1,8.00,any,estimate,status lights

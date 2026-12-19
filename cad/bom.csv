@@ -16,8 +16,8 @@ power,E-stop mushroom switch + 60 V latching relay / BMS enable,1,18.00,any,esti
 power,Wiring: silicone wire 14/18/22 AWG + JST-GH/XT30 + CAN cables,1,40.00,any,estimate,includes 150 g harness allowance in CAD mass
 structure,CF plate 3 mm CNC-cut (thigh x4; shank x4; forearm x2; chest floor) - DXFs in cad/print/dxf,1,120.00,CF cutting service (EU),estimate - quote,11 parts from 2 sheets 300x400
 structure,SLS PA12-CF parts (yaw links; hip yokes; hip cups; feet; neck base; head bracket; shoulder brackets; upper arms; XGT dock),1,220.00,JLC3DP / PCBWay / Shapeways,estimate - quote,from cad/print/genos_q_printed_parts.3mf
-structure,MJF PA12 parts (chest shell; hands),1,120.00,JLC3DP / PCBWay,estimate - quote,dyed or painted off-white
-structure,TPU 95A parts (heel/toe pads; knee caps; pauldron + helmet stripes; ear lights),1,15.00,self-print,estimate,orange
+structure,MJF PA12 parts (chest shell; hands),1,120.00,JLC3DP / PCBWay,estimate - quote,dyed or painted off-white; rev E: hands shelled 1.8 mm (open palm) and chest shell windowed behind the armour
+structure,TPU 95A parts (heel/toe pads; knee caps; pauldron + helmet stripes; ear lights),1,15.00,self-print,estimate,orange; rev E: pads sit in 1.5 mm pockets in the SLS feet
 structure,7075 CNC parts (ankle cranks x4; rods x4; ankle crosses x2; head yoke + pitch/roll horns; e-stop plate),1,185.00,JLCCNC / PCBWay,estimate - quote,anodized orange
 structure,Ti / steel roll pins + ankle cross pins,1,20.00,any,estimate,
 structure,Spherical rod-end bearings M3 (rod ends; 8 pcs),1,20.00,igus igubal / RC suppliers,estimate,ankle rods top + bottom
@@ -30,6 +30,6 @@ power,XGT battery terminal / adapter (3D-printed holder + contacts) in the SLS d
 power,Power distribution board (fuse; precharge; bus voltage/current sense),1,25.00,JLCPCB + parts,estimate,torso floor; 120 g lumped incl. bucks + harness tie-in
 compute,Luxonis OAK-D Lite depth camera (stereo + 13 MP RGB; USB-C; 61 g; 4.5 W max),1,150.00,Luxonis / SparkFun,estimate (US$ ~123-150 historically),in the helmet behind the smoke visor; replaces the IMX219 stereo pair
 compute,30 mm 5 V fan (compute bay intake),1,8.00,any,estimate,behind the chest-armour vent slots
-structure,"MJF PA12 armour, gunmetal (helmet shell; chest armour; pauldrons x2; thigh armour x2; shin guards x2; forearm guards x2; ears)",1,130.00,JLC3DP / PCBWay,estimate - quote,dyed black/gunmetal; from cad/print/genos_q_printed_parts.3mf
-structure,Al 6061 tube 10x1 mm + 3D-printed tees (backpack roll cage + carry handle),1,20.00,any,estimate,~1.6 m tube
+structure,"MJF PA12 armour, gunmetal (helmet shell; chest armour; pauldrons x2; thigh armour x2; shin guards x2; forearm guards x2; ears)",1,130.00,JLC3DP / PCBWay,estimate - quote,dyed black/gunmetal; from cad/print/genos_q_printed_parts.3mf; rev E: ribbed from inside (pockets with 1.5-2 mm skins and 3 mm ribs)
+structure,Al 6061 tube 10x0.8 mm + 3D-printed tees (backpack roll cage + carry handle),1,20.00,any,estimate,~1.6 m tube; rev E: 0.8 mm wall (was 1 mm)
 structure,Orange LED strips (eye bar; chest bar) + driver,1,8.00,any,estimate,status lights

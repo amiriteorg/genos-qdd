@@ -1,40 +1,48 @@
-# Genos-Q rev D: CAD
+# Genos-Q rev E: CAD
 
-Genos-Q is a 615 mm, 6.14 kg QDD humanoid in the spirit of Dr. Guero's PRIMER robots. Rev D gives it an armoured, industrial-exo look:
+Genos-Q is a 615 mm, 5.96 kg QDD humanoid in the spirit of Dr. Guero's PRIMER robots. It has an armoured, industrial-exo look:
 - gunmetal MJF armour over an off-white chest shell;
 - orange accents and status lights;
-- a drill-battery backpack in a roll cage.
+- a Makita 40Vmax XGT drill-battery backpack in a roll cage;
+- a 3-DOF head with an OAK-D Lite depth camera, and a Jetson Orin Nano Super in the torso.
 
-Rev D changes from rev C:
-- **Makita 40Vmax XGT backpack.** A hot-swappable BL4025 (10S, 36 V nominal / 40 V full, ~90 Wh, ~0.71 kg) sits in an SLS dock on the torso back.
-  - An aluminium-tube roll cage with a carry handle protects it.
-  - The e-stop sits on top of the cage.
-  - It replaces rev C's built-in 12S1P pack, BMS and 12S charger.
-- **Articulating 3-DOF head.** Neck yaw (±110°), head pitch (−35…45°) and head roll (±25°), on three STS3215s through a 7075 yoke.
-- **Depth camera in the head.** A Luxonis OAK-D Lite sits behind a smoked PC visor, with an orange eye LED bar under it.
-- **Sensor and compute bay in the torso.**
-  - Jetson Orin Nano Super, BNO085 IMU on the centreline, a power-distribution board on the floor.
-  - A 30 mm fan pulls air through vent slots in the chest armour.
-- **Armour.**
-  - Helmet, chest armour, pauldrons, thigh armour, shin guards and forearm guards, all chamfered.
-  - TPU knee caps, an off-white faceplate with a grille, and orange stripes.
+**Rev E** is a refinement of rev D: same architecture, same parts to buy, 179 g lighter, one CAD bug fixed, and a cleaner sim export.
+- **Lighter by 179 g (6.138 → 5.959 kg)**, so the walking runtime reaches the 60 min target on the BL4025 (59.0 → 60.0 min). The outside shape is unchanged:
 
-Revs A to C are archived in [archive/](archive/).
+  | Change | Saving |
+  |---|---|
+  | XGT dock ribbed from inside: 2×3 pockets, 2 mm skin | 41 g |
+  | Chest armour ribbed from inside: 3×2 pockets, 1.5 mm skin, 3 mm ribs | 34 g |
+  | Chest shell windows hidden behind the armour and the dock | 25 g |
+  | Roll cage tube 10×0.8 mm (was 10×1) | 9 g |
+  | Shin guards and thigh armour pocketed (2.5 mm skins) | 27 g |
+  | Heel and toe pad pockets in the SLS feet (below) | 14 g |
+  | Knee caps pocketed | 5 g |
+  | Hands shelled to 1.8 mm with an open palm | 17 g |
+  | Pauldrons pocketed | 6 g |
+  | **Total** (torso 109, legs 46, arms 23) | **179 g** |
 
-![hero](renders/genos_q_revD_hero.png)
+- **Crank hub fix.** In rev D the crank hub and bolt cuts came after the leg components were split off. Driving an ankle joint then left the cuts behind: the moved crank grew 8.3 g and showed a false clash with the shin guard in motion studies. The rev D export, taken at the build pose, was not affected. The cuts now come before the split, and driving all 21 joints changes no body volume.
+- **TPU pad pockets.** The heel and toe pads now sit 1.5 mm deep in the SLS feet, so they locate during glue-up and don't peel at the edges.
+- **Lighter meshes.** The URDF is exported at 0.15 mm chord: 9.4 MB of meshes instead of 57 MB. MuJoCo loads faster and the meshes still follow the CAD within 0.15 mm.
+- **Accepted trade-off.** Hip swing on the 36 V XGT bus is 65.8 ms vs rev B's 63.4 ms at 8S (accepted on 2026-12-19). Rev E swings slightly faster than rev D (66.4 ms) because the leg is lighter.
+
+Revs A to D are archived in [archive/](archive/).
+
+![hero](renders/genos_q_revE_hero.png)
 
 | Iso | Front | Side |
 |---|---|---|
-| ![iso](renders/genos_q_revD_iso.png) | ![front](renders/genos_q_revD_front.png) | ![side](renders/genos_q_revD_side.png) |
+| ![iso](renders/genos_q_revE_iso.png) | ![front](renders/genos_q_revE_front.png) | ![side](renders/genos_q_revE_side.png) |
 
 | File | What |
 |---|---|
-| [genos_q.sc](genos_q.sc) | SolidCraft model, rev D metadata. Contains 143 bodies, 30 components, 37 joints (incl. 8 ankle loop closers) and 4 motion studies (Squat, Walk, Turn, ArmsUp). |
+| [genos_q.sc](genos_q.sc) | SolidCraft model, rev E metadata. Contains 143 bodies, 30 components, 37 joints (incl. 8 ankle loop closers) and 4 motion studies (Squat, Walk, Turn, ArmsUp). |
 | [genos_q.step](genos_q.step) | STEP assembly |
 | [bom.csv](bom.csv) | Costed bill of materials (see the summary below) |
 | [print/genos_q_printed_parts.3mf](print/genos_q_printed_parts.3mf) | 42 printed bodies (SLS PA12-CF, MJF PA12 off-white and gunmetal armour, TPU) |
 | [print/dxf/](print/dxf/) | 11 carbon-fibre plate profiles, 3 mm (`_cf3`). Unchanged from rev C. |
-| [renders/](renders/) | CAD renders (`genos_q_revD_*`) and MuJoCo stills (`genos_q_revD_sim_*`) |
+| [renders/](renders/) | CAD renders (`genos_q_revE_*`), MuJoCo stills and the head camera's view (`genos_q_revE_sim_*`) |
 | [../sim/](../sim/) | URDF, MuJoCo model, MJX training model, validation gates |
 
 ## Architecture
@@ -74,20 +82,20 @@ Frame: X forward, Y left, Z up, soles at z = 0.
 
 | Group (both sides) | kg |
 |---|---|
-| Torso: MJF shell + gunmetal chest armour, CF floor, **XGT BL4025 (0.725)**, SLS dock, Al roll cage, e-stop, Jetson, power board, control board + 150 g harness allowance, IMU, fan, 2× STS3250, neck-yaw servo, hip cups | 1.964 |
+| Torso: MJF shell + gunmetal chest armour, CF floor, **XGT BL4025 (0.725)**, SLS dock, Al roll cage, e-stop, Jetson, power board, control board + 150 g harness allowance, IMU, fan, 2× STS3250, neck-yaw servo, hip cups | 1.855 (rev D 1.964) |
 | Neck + head: pitch and roll servos, 7075 yoke, helmet, OAK-D Lite, visor, LEDs, faceplate | 0.293 |
 | Hip yaw links + EL05 hip roll | 0.566 |
 | Hip yokes + RS00 hip pitch | 0.697 |
-| Thighs + RS00 knee + thigh armour + knee caps | 0.787 |
-| Shanks + 2× EL05 ankle each + shin guards | 1.105 |
-| Cranks, rods, crosses, feet | 0.341 |
-| Arms: shoulder brackets + pauldrons, upper arms, forearms + guards, hands, 3 servos each | 0.385 |
-| **Total** | **6.138** |
+| Thighs + RS00 knee + thigh armour + knee caps | 0.771 (0.787) |
+| Shanks + 2× EL05 ankle each + shin guards | 1.089 (1.105) |
+| Cranks, rods, crosses, feet | 0.327 (0.341) |
+| Arms: shoulder brackets + pauldrons, upper arms, forearms + guards, hands, 3 servos each | 0.362 (0.385) |
+| **Total** | **5.959 (6.138)** |
 
-That is +0.71 kg over rev C (5.43 kg), inside the rev D budgets accepted on 2026-12-19 (mass ≤ 6.3 kg, height ≤ 620 mm, below-knee ≤ 0.75 kg/leg). About 0.3 kg is the pack swap (XGT pack + dock + cage vs the 12S1P pack). The rest is the third head servo, the OAK-D and the armour.
-- **Below the knee:** 723 g per leg (rev C 706 g).
-- **COM:** 10.5 mm behind the ankle line at the build pose, pulled back by the backpack. The pack was dropped 26 mm during the build so the helmet clears it, which also lowers the COM.
-- **Leg inertia about hip pitch:** 377 kg·cm², +2 % vs rev C.
+Inside the rev D budgets accepted on 2026-12-19 (mass ≤ 6.3 kg, height ≤ 620 mm, below-knee ≤ 0.75 kg/leg). The rev E budgets and results (5.959 kg, 60.0 min runtime, accepted hip-swing trade-off) were accepted on 2026-12-19.
+- **Below the knee:** 708 g per leg (rev D 723 g).
+- **COM:** (−10.9, 0.3, 310.2) mm at the build pose. The backpack pulls it 10.9 mm behind the ankle line.
+- **Leg inertia about hip pitch:** 367 kg·cm² (rev D 377, −3 %).
 
 ## Manufacturing
 
@@ -95,19 +103,21 @@ That is +0.71 kg over rev C (5.43 kg), inside the rev D budgets accepted on 2026
 |---|---|---|
 | CNC-cut CF, 3 mm | thigh and shank plates (8), forearms (2), chest floor | DXFs in `print/dxf/` (unchanged) |
 | SLS PA12-CF | hip yaw links, hip yokes, hip cups, feet, neck base, head bracket, shoulder brackets, upper arms, XGT dock | ≥ 2.5 mm walls. Heat-set inserts. |
-| MJF PA12, off-white | chest shell (2 mm), hands | Faceplate printed in PA12-CF, painted off-white |
-| MJF PA12, gunmetal | helmet (2 mm), chest armour (6 mm, vented), pauldrons, thigh armour, shin guards, forearm guards, ears | Dyed black or gunmetal. Every edge chamfered 2–16 mm. |
-| TPU 95A | heel/toe pads, knee caps, pauldron and helmet stripes, ear lights | Orange #ff6a13 |
+| MJF PA12, off-white | chest shell (2 mm, windowed behind the armour), hands (1.8 mm shell, open palm) | Faceplate printed in PA12-CF, painted off-white |
+| MJF PA12, gunmetal | helmet (2 mm), chest armour (6 mm, vented, ribbed from inside), pauldrons, thigh armour, shin guards, forearm guards, ears | Dyed black or gunmetal. Every edge chamfered 2–16 mm. Inner pockets leave 1.5–2.5 mm skins between 3 mm ribs; the outside is unchanged. |
+| TPU 95A | heel/toe pads (in 1.5 mm pockets), knee caps, pauldron and helmet stripes, ear lights | Orange #ff6a13 |
 | CNC 7075-T6 | ankle cranks, rods, crosses, head yoke + horns, e-stop plate | Orange anodized (yoke clear) |
-| Al 6061 tube 10×1 | backpack roll cage + handle | Bent or printed tees |
+| Al 6061 tube 10×0.8 | backpack roll cage + handle | Bent or printed tees |
 | Bought | 10 QDDs, 11 STS servos, XGT pack + charger, OAK-D Lite, bearings, rod ends, pins, fasteners | see `bom.csv` |
 
-**CAD checks** (SolidCraft, rev D):
+**CAD checks** (SolidCraft, re-run on rev E):
 
 | Check | Result |
 |---|---|
-| Static interference | 0 pairs, 143 bodies. Fixed on the way: the compute fan clashed with the control board, so it is now a 30 mm fan. |
-| Motion studies | Squat / Walk / Turn / ArmsUp: 435 pairs, all clear (re-run after the backpack drop) |
+| Static interference | 0 pairs, 143 bodies (rev E). Fixed on the way: the compute fan clashed with the control board, so it is now a 30 mm fan. |
+| Motion studies | Squat / Walk / Turn / ArmsUp: 435 pairs, all clear (rev E) |
+| Driven joints | All 21 joints driven to new angles: no body changes volume (this catches cuts left behind by a moving part; it found the rev D crank bug) |
+| Feature health | No failing features. Chamfers that lost their edges when the pockets were inserted (faceplate, pauldrons) were re-picked and checked by volume. |
 | Head | All 8 yaw/pitch/roll limit corners interference-free (±110 / −35…45 / ±25). This needed the backpack lowered 26 mm and the dock top trimmed to z 500. |
 | Joint sweeps | hip pitch, knee, ankle pitch/roll, shoulder pitch, elbow (±128) and neck/head swept to their limits, clear. Shoulder roll stops at 115° on the pauldron, so the limit is 112°. |
 | Coupled poses | Hip-roll adduction with the other leg straight: the feet touch at −4° (foot geometry unchanged from rev C). With the arm hanging straight down, the hand meets the thigh armour at 16° hip roll (39° with 12° of shoulder roll). Arm and leg collide in the sim too, so a policy learns to avoid it. |
@@ -136,11 +146,14 @@ From [bom.csv](bom.csv), in EUR incl. VAT, before shipping and duties:
 
 - **The XGT adapter is unofficial.** Makita publishes no continuous-current rating for the BL4025. The sim jump draws 24–27 A (20 ms mean); 30 A is an assumed limit.
   - Bench-test the pack, dock contacts and the 30 V cutoff before the first jump.
-  - A BL4040 (4 Ah, 144 Wh, ~1.0 kg) fits the same dock for ~90 min of walking, but has not been simulated.
+  - A BL4040 (4 Ah, 144 Wh, ~1.0 kg) fits the same dock for ~94 min of walking, but has not been simulated.
 - **The 36 V bus is slower than rev C's 12S.**
-  - Hip swing is 68 ms (rev C at 12S: 60, rev B at 8S: 64).
-  - The ballistic jump is 108 mm vs 117 mm for the same robot at 44.4 V.
+  - Hip swing is 65.8 ms (rev C at 12S: 59.8, rev B at 8S: 63.4). The user accepted this trade-off on 2026-12-19.
+  - The ballistic jump is 96 mm on the nominal pack vs 105 mm for the same robot at 44.4 V.
   - See [../sim/README.md](../sim/README.md).
+- **The runtime has almost no margin.** 60.0 min on the BL4025 is the target exactly, from assumed idle powers (Jetson 15 W, QDD drivers 1 W each, STS servos 0.3 W each).
+  - Measure idle power on the bench.
+  - Options: thin the helmet to 1.6 mm (−12 g, about +0.1 min; kept at 2 mm for fall durability), or a BL4040 (~94 min, +0.3 kg).
 - **Shoulder roll inward travel is 0°.** The elbow servo is 1 mm from the hip cup.
 - **Rod idle spin is free on the real part.** This is harmless; the CAD pins it with a relation.
 - **Rotor inertia (armature) is TBD.** The sim uses placeholders.

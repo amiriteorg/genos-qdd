@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Render Genos-Q rev D sim stills to cad/renders/: stand, single-foot stance, turn on one foot, jump apex (XGT 36 V).
+"""Render Genos-Q rev E sim stills to cad/renders/: stand, single-foot stance, turn on one foot, jump apex (XGT 36 V),
+and what the head RGB camera sees with the head pitched 30 deg down.
 
     python sim/render.py
 """
@@ -19,17 +20,18 @@ import validate as V  # noqa: E402
 W, H = 1280, 960
 
 
-def shoot(m, d, name, azimuth=155.0, elevation=-8.0, distance=1.0, lookat=None):
+def shoot(m, d, name, azimuth=155.0, elevation=-8.0, distance=1.0, lookat=None, camera=None):
     r = mujoco.Renderer(m, H, W)
-    cam = mujoco.MjvCamera()
-    cam.type = mujoco.mjtCamera.mjCAMERA_FREE
-    cam.azimuth, cam.elevation, cam.distance = azimuth, elevation, distance
-    cam.lookat[:] = d.subtree_com[m.body("Torso").id] if lookat is None else lookat
-    cam.lookat[2] = max(cam.lookat[2], 0.28)
+    cam = camera if camera is not None else mujoco.MjvCamera()
+    if camera is None:
+        cam.type = mujoco.mjtCamera.mjCAMERA_FREE
+        cam.azimuth, cam.elevation, cam.distance = azimuth, elevation, distance
+        cam.lookat[:] = d.subtree_com[m.body("Torso").id] if lookat is None else lookat
+        cam.lookat[2] = max(cam.lookat[2], 0.28)
     r.update_scene(d, cam)
     img = r.render()
     r.close()
-    path = OUT / f"genos_q_revD_sim_{name}.png"
+    path = OUT / f"genos_q_revE_sim_{name}.png"
     try:
         from PIL import Image
         Image.fromarray(img).save(path)
@@ -50,6 +52,13 @@ def main():
     for _ in range(500):
         R.step(tgt)
     shoot(R.m, R.d, "stand")
+    d_cam = mujoco.MjData(R.m)
+    mujoco.mj_copyData(d_cam, R.m, R.d)
+    d_cam.qpos[R.jq("head_pitch")] = np.radians(30.0)
+    mujoco.mj_forward(R.m, d_cam)
+    head_cam = mujoco.MjvCamera()
+    head_cam.type, head_cam.fixedcamid = mujoco.mjtCamera.mjCAMERA_FIXED, R.m.camera("head_rgb").id
+    shoot(R.m, d_cam, "head_camera_view", camera=head_cam)
 
     snaps = {}
 

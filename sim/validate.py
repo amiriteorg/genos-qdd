@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
-"""Genos-Q rev D simulation validation: checks the MuJoCo model against the CAD, runs the rev D gates
+"""Genos-Q rev E simulation validation: checks the MuJoCo model against the CAD, runs the rev E gates
 (Makita 40Vmax XGT backpack = 10S 36 V bus, closed-chain QDD ankles, 3-DOF head, single-foot balance, turn,
-jump vs pack voltage, runtime) and compares agility against revs A, B and C (cad/archive/rev*/sim/genos_q.xml).
+jump vs pack voltage, head camera view, runtime) and compares against revs A-D (cad/archive/rev*/sim/genos_q.xml).
+
+Rev E is rev D lightened by 179 g (ribbed armour, pocketed XGT dock, chest windows behind the armour and dock, shelled
+hands, pocketed TPU pads, 10 x 0.8 cage tube), with the ankle-crank hub cuts moved ahead of the component split in CAD
+(rev D's cuts stayed behind when a crank was driven; its export at the build pose was correct).
+The hip-swing comparison with rev B is an accepted 36 V trade-off (user decision 2026-12-19) and is reported as info.
 
     python sim/build_mjcf.py && python sim/validate.py        (exit code 0 = every gate passes)
 
@@ -30,6 +35,7 @@ URDF = HERE / "urdf" / "genos_q.urdf"
 REV_A = HERE.parent / "cad" / "archive" / "revA" / "sim" / "genos_q.xml"
 REV_B = HERE.parent / "cad" / "archive" / "revB" / "sim" / "genos_q.xml"
 REV_C = HERE.parent / "cad" / "archive" / "revC" / "sim" / "genos_q.xml"
+REV_D = HERE.parent / "cad" / "archive" / "revD" / "sim" / "genos_q.xml"
 sys.path.insert(0, str(HERE))
 from build_mjcf import SIM_PARAMS, VBUS_NOM, Ankle, actuator_group  # noqa: E402
 
@@ -55,12 +61,14 @@ PACK_WH = 36.0 * 2.5      # Makita BL4025 (40Vmax XGT 2.5 Ah, 10S1P), nominal Wh
 PACK_WH_4AH = 36.0 * 4.0
 PACK_USABLE = 0.80
 I_PACK_MAX = 30.0    # A, ASSUMED: Makita publishes no continuous rating; 30 A = a conservative 1P high-drain 18650 figure (TBD bench)
-# Jump controller tuning, grid-searched (rev D, heavier and rear-loaded) so every pack from 8S to 12S (29.6..44.4 V) lands
+# Jump controller tuning, grid-searched (rev D/E, heavier and rear-loaded) so every pack from 8S to 12S (29.6..44.4 V) lands
 # upright: launch hip/ankle pose (deg), push-off ankle gain on forward velocity (rad per m/s), push-off hip gain on torso
 # pitch, landing half-crouch fraction, landing ankle gains on COM-x error (rad/m) and COM-x velocity (rad per m/s),
 # landing hip gains on torso pitch / pitch rate, landing COM-x target ahead of the foot centre (m; the backpack side is
 # the side it falls to). Stand PD: RS00 kp 40 (rev C 30) holds the 0.7 kg-heavier, rear-loaded torso within 3 deg.
-JP = dict(hip=-24.0, ank=-2.0, kad=1.0, ktp=0.5, absorb=0.4, kl=6.0, kld=0.5, kt=3.0, kdt=0.2, xoff=0.0)
+# Rev E (179 g lighter, jumps ~5 mm higher) re-searched hip/ank/ktp over 96 sets: 17 land on every pack; this one is the
+# most robust to +/-2 deg launch-pose errors (11/12, rev D set 9/12).
+JP = dict(hip=-22.0, ank=0.0, kad=1.0, ktp=0.8, absorb=0.4, kl=6.0, kld=0.5, kt=3.0, kdt=0.2, xoff=0.0)
 K_ATT = 1.0           # single-foot: stance-hip gain on torso tilt (rad/rad), on top of the ankle COM feedback
 FLIGHT_LEVEL = True   # level the feet in world during flight
 FLIGHT_WORLD = 0.0    # 0 = hold the stand hip angle in flight (swinging the legs only spins the torso)
@@ -255,8 +263,10 @@ def swing_time(path, joint, target_deg, rev="C", vbus=VBUS_NOM):
         mujoco.mj_step(m, d)
         d.qpos[:7] = pin
         d.qvel[:6] = 0
-        if abs(d.qpos[qa[i]]) >= 0.9 * abs(tgt[i]):
-            return (k + 1) * m.opt.timestep
+        if abs(d.qpos[qa[i]]) >= 0.9 * abs(tgt[i]):  # linear interpolation inside the last 2 ms step
+            q1, q0 = abs(d.qpos[qa[i]]), abs(d.qpos[qa[i]] - d.qvel[va[i]] * m.opt.timestep)
+            frac = (0.9 * abs(tgt[i]) - q0) / max(q1 - q0, 1e-12)
+            return (k + float(np.clip(frac, 0, 1))) * m.opt.timestep
     return float("inf")
 
 
@@ -508,6 +518,43 @@ def ankle_fk(R, s, a, b):
     return x
 
 
+def camera_view(R, cam: str, nx: int = 32, ny: int = 24, **head_deg) -> dict:
+    """Cast a grid of rays through camera `cam` (its fovy, 4:3) at the stand pose with the given head joint angles (deg).
+    Robot collision geoms (group 3) and the floor count; the head's own geoms are skipped (the camera sits behind the visor).
+    Returns the self-occluded fraction, what occludes, the floor distance along the optical axis and the nearest floor hit."""
+    m, d = R.m, R.d
+    R.key("stand")
+    for n, v in head_deg.items():
+        d.qpos[R.jq(n)] = math.radians(v)
+    mujoco.mj_forward(m, d)
+    c = m.camera(cam).id
+    Rc, p = d.cam_xmat[c].reshape(3, 3), d.cam_xpos[c].copy()
+    ty = math.tan(math.radians(m.cam_fovy[c]) / 2)
+    tx = ty * 4 / 3
+    head = m.body("Head").id
+    groups = np.array([1, 0, 0, 1, 0, 0], dtype=np.uint8)  # group 0 = floor, group 3 = robot collision primitives
+    gid = np.zeros(1, dtype=np.int32)
+    hits_self, what, floor = 0, set(), []
+    centre = float("inf")
+    for i in range(nx):
+        for j in range(ny):
+            u, v = (2 * (i + 0.5) / nx - 1) * tx, (2 * (j + 0.5) / ny - 1) * ty
+            ray = Rc @ np.array([u, v, -1.0]); ray /= np.linalg.norm(ray)
+            dist = mujoco.mj_ray(m, d, p, ray, groups, 1, head, gid)
+            if dist < 0:
+                continue
+            if m.geom_bodyid[gid[0]] == 0:
+                floor.append(dist)
+            else:
+                hits_self += 1; what.add(m.geom(gid[0]).name)
+    ray = -Rc[:, 2]
+    dist = mujoco.mj_ray(m, d, p, ray, groups, 1, head, gid)
+    if dist >= 0 and m.geom_bodyid[gid[0]] == 0:
+        centre = dist
+    return {"self": hits_self / (nx * ny), "what": ", ".join(sorted(what)), "centre": centre,
+            "floor_min": min(floor) if floor else float("inf")}
+
+
 def main() -> int:
     R = Robot()
     m, d = R.m, R.d
@@ -548,6 +595,9 @@ def main() -> int:
     # ---------- 2. mass / size (rev D budgets, accepted 2026-12-19) ----------
     gate("mass <= 6.3 kg (rev D budget)", total <= 6.3,
          f"CAD {total:.3f} kg incl. 150 g harness allowance and the 0.71 kg XGT pack - rev C was 5.43 kg on 12S1P P28A")
+    m_d = float(sum(mujoco.MjModel.from_xml_path(str(REV_D)).body_mass))
+    info("rev E vs rev D mass", f"{total:.3f} vs {m_d:.3f} kg ({(total - m_d) * 1000:+.0f} g: torso armour/dock/windows/cage, leg armour, "
+         f"foot pad pockets, shelled hands)")
     R.key("home")
     top = 0.0
     for g in range(m.ngeom):
@@ -626,19 +676,35 @@ def main() -> int:
          f"{worst_t:.3f} N m at the worst limit corner ({worst_t / SIM_PARAMS['sts3215']['peak']:.0%} of 2.94 N m); "
          f"head {bm['Head'] * 1000:.0f} g incl. OAK-D Lite 61 g + roll servo, yoke {bm['HeadYoke'] * 1000:.0f} g")
 
+    # ---------- 3c. head camera (OAK-D Lite): what the depth camera sees from the stand pose ----------
+    cam = camera_view(R, "head_depth", head_pitch=0.0)
+    cam_dn = camera_view(R, "head_depth", head_pitch=30.0)
+    cam_ft = camera_view(R, "head_depth", head_pitch=45.0)
+    gate("head camera: looking ahead, no self-occlusion; looking down 30 deg it sees the floor ahead",
+         cam["self"] == 0.0 and cam_dn["self"] < 0.05 and 0.3 < cam_dn["centre"] < 1.5,
+         f"pitch 0: self-occluded rays {cam['self']:.0%}; pitch +30: optical axis meets the floor {cam_dn['centre']:.2f} m away, "
+         f"self-occluded {cam_dn['self']:.0%}; pitch +45 (limit): self-occluded {cam_ft['self']:.0%} ({cam_ft['what'] or 'nothing'}), "
+         f"nearest floor {cam_ft['floor_min']:.2f} m")
+
     # ---------- 4. agility vs rev A / rev B (corrected RS00 data on the old revs) ----------
     R.key("home")
     Ih = R.axis_inertia("hip_pitch_L", "Thigh_L")
     Ih_b, Ih_a = old_inertia(REV_B, "hip_pitch_L", "Thigh_L"), old_inertia(REV_A, "hip_pitch_L", "Thigh_L")
     Ih_c = old_inertia(REV_C, "hip_pitch_L", "Thigh_L")
-    info("leg inertia about hip pitch", f"rev D {Ih * 1e4:.1f} kg cm^2 vs rev C {Ih_c * 1e4:.1f} ({Ih / Ih_c - 1:+.0%}, armour), "
+    Ih_d = old_inertia(REV_D, "hip_pitch_L", "Thigh_L")
+    info("leg inertia about hip pitch", f"rev E {Ih * 1e4:.1f} kg cm^2 vs rev D {Ih_d * 1e4:.1f} ({Ih / Ih_d - 1:+.0%}), rev C {Ih_c * 1e4:.1f}, "
          f"rev B {Ih_b * 1e4:.1f}, rev A {Ih_a * 1e4:.1f}")
-    runs = (("D", MODEL, VBUS_NOM, "C"), ("C", REV_C, 44.4, "C"), ("B", REV_B, 29.6, "B"), ("A", REV_A, 29.6, "A"))
+    runs = (("E", MODEL, VBUS_NOM, "C"), ("D", REV_D, VBUS_NOM, "C"), ("C", REV_C, 44.4, "C"), ("B", REV_B, 29.6, "B"),
+            ("A", REV_A, 29.6, "A"))
     sw = {r: swing_time(p, "hip_pitch_L", -60, k, v) for r, p, v, k in runs}
     sk = {r: swing_time(p, "knee_L", 90, k, v) for r, p, v, k in runs}
-    gate("leg swing on XGT 36 V at least as fast as rev B at 8S (bench)", sw["D"] <= sw["B"] * 1.02 and sk["D"] <= sk["B"] * 1.02,
-         f"hip 0->-60 deg (90%): D {sw['D'] * 1000:.0f} / C@12S {sw['C'] * 1000:.0f} / B {sw['B'] * 1000:.0f} / A {sw['A'] * 1000:.0f} ms; "
-         f"knee 0->90: D {sk['D'] * 1000:.0f} / C@12S {sk['C'] * 1000:.0f} / B {sk['B'] * 1000:.0f} / A {sk['A'] * 1000:.0f} ms")
+    swing_txt = (f"hip 0->-60 deg (90%): E {sw['E'] * 1000:.1f} / D {sw['D'] * 1000:.1f} / C@12S {sw['C'] * 1000:.1f} / B@8S {sw['B'] * 1000:.1f} / "
+                 f"A {sw['A'] * 1000:.1f} ms; knee 0->90: E {sk['E'] * 1000:.1f} / D {sk['D'] * 1000:.1f} / C {sk['C'] * 1000:.1f} / "
+                 f"B {sk['B'] * 1000:.1f} / A {sk['A'] * 1000:.1f} ms")
+    gate("leg swing on XGT 36 V no slower than rev D (bench)", sw["E"] <= sw["D"] * 1.005 and sk["E"] <= sk["D"] * 1.005, swing_txt)
+    info("leg swing vs rev B at 8S: ACCEPTED 36 V trade-off (user decision 2026-12-19)",
+         f"hip {sw['E'] / sw['B'] - 1:+.0%} vs rev B; the RS00 runs into its 36 V no-load speed, so only a leg redesign "
+         f"(knee motor at the hip) would close it")
 
     # ---------- 5. arm static torque budget ----------
     R.key("home")
@@ -718,7 +784,7 @@ def main() -> int:
     gate("XGT 36 V keeps >= 80% of the 12S (44.4 V) ballistic jump height", keep >= 0.80,
          f"take-off COM v_z {jx['v_to']:.2f} vs {jc['v_to']:.2f} m/s -> v^2/2g {jx['ball'] * 1000:.0f} vs {jc['ball'] * 1000:.0f} mm ({keep:.0%}); "
          f"8S {j8['ball'] * 1000:.0f} mm, XGT empty {je['ball'] * 1000:.0f} mm, XGT full {jf['ball'] * 1000:.0f} mm "
-         f"(same rev D robot on every pack)")
+         f"(same rev E robot on every pack)")
     gate("every jump (8S .. 12S) lands upright with no non-foot contact", all(j["landed"] for j in jumps.values()),
          ", ".join(f"{k.split(' (')[0]} tilt {j['tilt']:.1f}" for k, j in jumps.items()) + " deg after 2.5 s")
     gate("jump on an empty XGT pack (30 V): lift-off >= 10 mm, flight tilt < 15 deg", je["clear"] >= 0.010 and je["flight_tilt"] < 15,
@@ -751,7 +817,7 @@ def main() -> int:
     wh = PACK_WH * PACK_USABLE
     gate("runtime estimate: walking >= 60 min on one BL4025 (rev C target kept)", wh / p_walk * 60 >= 60,
          f"pack {PACK_WH:.0f} Wh x {PACK_USABLE:.0%} usable; stand {p_stand:.0f} W -> {wh / p_stand * 60:.0f} min "
-         f"(sim copper loss {p_stand_motor:.1f} W + {p_base:.0f} W compute/camera/idle); walking {p_walk:.0f} W -> {wh / p_walk * 60:.0f} min "
+         f"(sim copper loss {p_stand_motor:.1f} W + {p_base:.0f} W compute/camera/idle); walking {p_walk:.1f} W -> {wh / p_walk * 60:.1f} min "
          f"(assumes electrical COT {COT_WALK} at {V_WALK} m/s - an estimate, not a sim result)")
     info("runtime on a BL4040 (4.0 Ah, 144 Wh, +0.3 kg - not simulated)",
          f"walking ~{PACK_WH_4AH * PACK_USABLE / (p_walk + COT_WALK * 0.3 * G * V_WALK) * 60:.0f} min; same dock")
