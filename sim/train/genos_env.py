@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genos-Q rev C - MJX (JAX) locomotion environment skeleton for RL training.
+"""Genos-Q rev D - MJX (JAX) locomotion environment skeleton for RL training.
 
 Pure JAX + mujoco.mjx; no Brax/Playground dependency, but the reset/step signature is the usual
 `state = env.reset(rng)`, `state = env.step(state, action)` so it drops into Brax PPO or MuJoCo Playground with a
@@ -9,7 +9,7 @@ contacts plus leg-vs-leg pairs, because MJX has no cylinder-box collision and te
 Actuation matches sim/validate.py: the policy outputs joint-target offsets around the stand pose (ankle cranks
 directly - the policy learns the closed-chain ankle in crank space), a PD loop turns them into torques, clipped
 to each actuator's linear torque-speed line at the pack voltage (QDD no-load speed scales with bus voltage, so
-pack voltage is randomised per episode between 12S empty and full).
+pack voltage is randomised per episode between XGT empty and full, 30-40 V).
 
     python sim/train/genos_env.py          # CPU smoke test: jit, vmap over envs, random actions, finiteness
 
@@ -36,7 +36,7 @@ sys.path.insert(0, str(SIM))
 from build_mjcf import SIM_PARAMS, VBUS_NOM, actuator_group  # noqa: E402
 
 MODEL = SIM / "genos_q_mjx.xml"
-GAINS = {"rs00": (30.0, 0.8), "el05": (20.0, 0.4), "sts3250": (8.0, 0.2), "sts3215": (5.0, 0.1)}  # as validate.py
+GAINS = {"rs00": (40.0, 0.8), "el05": (20.0, 0.4), "sts3250": (8.0, 0.2), "sts3215": (5.0, 0.1)}  # as validate.py
 CRANK_KP = 40.0
 
 
@@ -44,7 +44,7 @@ CRANK_KP = 40.0
 class Config:
     ctrl_dt: float = 0.02          # 50 Hz policy
     action_scale: float = 0.3      # rad per unit action
-    vbus_range: tuple = (36.0, 50.4)  # 12S empty .. full
+    vbus_range: tuple = (30.0, 40.0)  # Makita XGT 10S empty .. full
     cmd_vx: tuple = (-0.3, 0.5)    # m/s
     cmd_vy: tuple = (-0.2, 0.2)
     cmd_wz: tuple = (-1.0, 1.0)    # rad/s
@@ -120,7 +120,7 @@ class GenosEnv:
         touch = (d.sensordata[self.touch_adr] > 1e-3).astype(jp.float32)
         q = d.qpos[self.qadr] - self.tgt_stand
         qd = d.qvel[self.vadr] * 0.1
-        return jp.concatenate([grav, gyro * 0.25, v_body, q, qd, last_action, touch, jp.array([(vbus - VBUS_NOM) / 7.2])]), \
+        return jp.concatenate([grav, gyro * 0.25, v_body, q, qd, last_action, touch, jp.array([(vbus - VBUS_NOM) / 5.0])]), \
             cmd, R
 
     def reset(self, rng):

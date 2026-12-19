@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render Genos-Q rev C sim stills to cad/renders/: stand, single-foot stance, turn on one foot, jump apex (12S).
+"""Render Genos-Q rev D sim stills to cad/renders/: stand, single-foot stance, turn on one foot, jump apex (XGT 36 V).
 
     python sim/render.py
 """
@@ -29,7 +29,7 @@ def shoot(m, d, name, azimuth=155.0, elevation=-8.0, distance=1.0, lookat=None):
     r.update_scene(d, cam)
     img = r.render()
     r.close()
-    path = OUT / f"genos_q_revC_sim_{name}.png"
+    path = OUT / f"genos_q_revD_sim_{name}.png"
     try:
         from PIL import Image
         Image.fromarray(img).save(path)
@@ -67,8 +67,8 @@ def main():
         c = rob.lowest_pad_z()
         if phase == 1 and c > best["c"]:
             best["c"] = c
-            snaps["jump_apex_12S"] = (rob.m, mujoco.MjData(rob.m))
-            mujoco.mj_copyData(snaps["jump_apex_12S"][1], rob.m, rob.d)
+            snaps["jump_apex_XGT"] = (rob.m, mujoco.MjData(rob.m))
+            mujoco.mj_copyData(snaps["jump_apex_XGT"][1], rob.m, rob.d)
     V.jump(V.VBUS_NOM, on_step=apex)
     for tag, (m, d) in snaps.items():
         mujoco.mj_forward(m, d)

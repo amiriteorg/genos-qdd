@@ -1,0 +1,30 @@
+category,item,qty,unit_eur,source,price_status,notes
+actuators,RobStride RS00 QDD (14 N·m peak / 5 rated; 33 rad/s @48 V; 310 g),4,147.00,openelab.dk,verified (session 2026-12),hip_pitch x2 + knee x2
+actuators,RobStride EL05 QDD (6 N·m peak / 1.8 rated; 45 rad/s @48 V; 242 g),6,84.00,openelab.dk,verified (session 2026-12),hip_roll x2 + ankle cranks A/B x4
+actuators,Feetech STS3250 bus servo (4.9 N·m; 74.5 g),2,109.00,feetech reseller (EU),verified (session 2026-12),hip_yaw x2
+actuators,Feetech STS3215-C018 bus servo (2.94 N·m; 55 g),8,28.63,feetech reseller (EU),verified (session 2026-12),shoulder pitch/roll + elbow x2; neck yaw; head pitch
+compute,NVIDIA Jetson Orin Nano Super developer kit (8 GB),1,408.00,EU distributor,verified (session 2026-12),policy + stereo; 7-25 W
+compute,NVMe SSD 256 GB (M.2 2230/2280),1,30.00,any,estimate,OS + logs
+compute,Stereo camera pair (2x IMX219 160° or Waveshare IMX219-83 stereo),1,55.00,Waveshare / Arducam,estimate,CSI x2 to the Orin Nano
+control,STM32G474 Nucleo-64 (FDCAN x3),1,18.00,Mouser / Farnell,verified (session 2026-12),real-time joint loop; 2 CAN buses (left/right leg)
+control,CAN transceiver modules (TCAN1042 / SN65HVD230),2,5.00,any,estimate,one per leg bus
+control,BNO085 IMU breakout,1,26.00,Adafruit / reseller,verified (session 2026-12),torso IMU
+control,Bus-servo adapter (half-duplex TTL),1,12.00,Waveshare / Feetech,estimate,10 STS servos on one TTL bus
+power,Molicel P28A 18650 (2.8 Ah; 35 A; 45.5 g),12,3.00,nkon.nl,verified (session 2026-12),12S1P = 121 Wh; spot-welded pack
+power,12S BMS (balancing; >= 40 A; e.g. Daly / JK),1,22.00,any,estimate (10S verified at €18),add-on: bluetooth not required
+power,12S balance charger (e.g. ToolkitRC / ISDT; 12S capable),1,65.00,any,estimate,needs 12S support - most hobby chargers stop at 6S
+power,Pololu D36V50F12 12 V 4.5 A buck (servo rail),1,33.00,pololu.com ($35),verified (session 2026-12),STS servos
+power,12-19 V buck for Jetson (>= 30 W; 36-51 V in),1,25.00,any,estimate,Orin Nano dev kit input 9-20 V
+power,XT90-S anti-spark connector pair,1,5.00,any,verified (session 2026-12),main battery connector
+power,E-stop mushroom switch + 60 V latching relay / BMS enable,1,18.00,any,estimate,cuts QDD bus; compute stays up
+power,Wiring: silicone wire 14/18/22 AWG + JST-GH/XT30 + CAN cables,1,40.00,any,estimate,includes 150 g harness allowance in CAD mass
+structure,CF plate 3 mm CNC-cut (thigh x4; shank x4; forearm x2; chest floor) - DXFs in cad/print/dxf,1,120.00,CF cutting service (EU),estimate - quote,11 parts from 2 sheets 300x400
+structure,SLS PA12-CF parts (yaw links; hip yokes; hip cups; feet; neck; shoulder brackets; upper arms),1,220.00,JLC3DP / PCBWay / Shapeways,estimate - quote,from cad/print/genos_q_printed_parts.3mf
+structure,MJF PA12 parts (chest shell; head shell; hands),1,120.00,JLC3DP / PCBWay,estimate - quote,dyed or painted off-white
+structure,TPU 95A pads (heel; toe; chest),1,10.00,self-print,estimate,orange
+structure,7075 CNC parts (ankle cranks x4; rods x4; ankle crosses x2),1,150.00,JLCCNC / PCBWay,estimate - quote,anodized orange
+structure,Ti / steel roll pins + ankle cross pins,1,20.00,any,estimate,
+structure,Spherical rod-end bearings M3 (rod ends; 8 pcs),1,20.00,igus igubal / RC suppliers,estimate,ankle rods top + bottom
+structure,Bearings (MR128 thigh/shank idlers; servo idlers),1,15.00,any,estimate,
+structure,Fasteners (M2-M4 stainless; heat-set inserts; threadlocker),1,30.00,any,estimate,
+structure,PC smoke visor (laser-cut 1.5 mm),1,10.00,any,estimate,
