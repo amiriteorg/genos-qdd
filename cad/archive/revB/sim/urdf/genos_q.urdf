@@ -1,0 +1,457 @@
+<?xml version="1.0"?>
+<!-- Exported by SolidCraft; units: m, kg, rad -->
+<robot name="genos_q">
+  <link name="base_link">
+  </link>
+  <link name="Torso">
+    <inertial>
+      <origin xyz="9.277327634999503e-4 1.6628488189625048e-18 0.3811858061464014" rpy="0 0 0"/>
+      <mass value="1.0682611787333538"/>
+      <inertia ixx="0.003931301957223389" ixy="-1.1191048088221578e-19" ixz="1.931531730618643e-5" iyy="0.001962213938235164" iyz="-7.815970093361102e-20" izz="0.0028241624663172113"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/genos_q-Torso.stl"/></geometry>
+      <material name="Torso_color"><color rgba="0.1882352977991104 0.2078431397676468 0.239215686917305 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/genos_q-Torso.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Hip_L">
+    <inertial>
+      <origin xyz="-0.051637998677067795 0.001716865864934518 -3.5490446343499124e-4" rpy="0 0 0"/>
+      <mass value="0.3646905499387369"/>
+      <inertia ixx="1.7117834278727e-4" ixy="-4.798505495229491e-6" ixz="8.13240588984326e-6" iyy="2.4026497028454064e-4" iyz="-1.1926319553022559e-6" izz="2.44982301803766e-4"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.34500000000000003 0.062 0" rpy="0 -1.5707963267948966 -3.141592653589793"/>
+      <geometry><mesh filename="meshes/genos_q-Hip_L.stl"/></geometry>
+      <material name="Hip_L_color"><color rgba="0.5411764979362488 0.572549045085907 0.6196078658103943 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.34500000000000003 0.062 0" rpy="0 -1.5707963267948966 -3.141592653589793"/>
+      <geometry><mesh filename="meshes/genos_q-Hip_L.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Shoulder_L">
+    <inertial>
+      <origin xyz="0.0010664013244864364 -1.5535229397402436e-4 0.037619914218121435" rpy="0 0 0"/>
+      <mass value="0.03320815562489539"/>
+      <inertia ixx="9.0631289335627e-6" ixy="-5.50152514144152e-9" ixz="-2.1612643371395314e-6" iyy="1.232541346846656e-5" iyz="3.291462747428439e-8" izz="7.417717835545659e-6"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.433 0 -0.07" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Shoulder_L.stl"/></geometry>
+      <material name="Shoulder_L_color"><color rgba="0.11372549086809158 0.125490203499794 0.14901961386203766 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.433 0 -0.07" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Shoulder_L.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Hip_R">
+    <inertial>
+      <origin xyz="-0.05163799867706781 -0.001716865864934521 -3.549044634349918e-4" rpy="0 0 0"/>
+      <mass value="0.36469054993873695"/>
+      <inertia ixx="1.7117834278727008e-4" ixy="4.798505495229464e-6" ixz="8.132405889843272e-6" iyy="2.402649702845407e-4" iyz="1.1926319553022307e-6" izz="2.44982301803766e-4"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.34500000000000003 -0.062 0" rpy="0 -1.5707963267948966 -3.141592653589793"/>
+      <geometry><mesh filename="meshes/genos_q-Hip_R.stl"/></geometry>
+      <material name="Hip_R_color"><color rgba="0.5411764979362488 0.572549045085907 0.6196078658103943 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.34500000000000003 -0.062 0" rpy="0 -1.5707963267948966 -3.141592653589793"/>
+      <geometry><mesh filename="meshes/genos_q-Hip_R.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Shoulder_R">
+    <inertial>
+      <origin xyz="0.0010664013244865169 -1.5535229397402322e-4 -0.03761991421812152" rpy="0 0 0"/>
+      <mass value="0.03320815562489518"/>
+      <inertia ixx="9.063128933562609e-6" ixy="-5.501525141440342e-9" ixz="2.1612643371395034e-6" iyy="1.232541346846644e-5" iyz="-3.2914627474283986e-8" izz="7.417717835545609e-6"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.433 0 0.07" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Shoulder_R.stl"/></geometry>
+      <material name="Shoulder_R_color"><color rgba="0.11372549086809158 0.125490203499794 0.14901961386203766 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.433 0 0.07" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Shoulder_R.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Thigh_L">
+    <inertial>
+      <origin xyz="0.11274532696509786 1.0959802107474465e-18 0.005919503991558647" rpy="0 0 0"/>
+      <mass value="0.35898596869130067"/>
+      <inertia ixx="1.644832889072047e-4" ixy="-2.4375498687921207e-20" ixz="9.40332450512934e-5" iyy="6.192856897245391e-4" iyz="-8.249596448935267e-21" izz="5.9449860629729e-4"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.28800000000000003 0 -0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Thigh_L.stl"/></geometry>
+      <material name="Thigh_L_color"><color rgba="1 0.3529411852359772 0.12156862765550613 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.28800000000000003 0 -0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Thigh_L.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="UpperArm_L">
+    <inertial>
+      <origin xyz="-0.06908621029209447 -1.1764574053884001e-4 2.8509095833657923e-19" rpy="0 0 0"/>
+      <mass value="0.04385167819374229"/>
+      <inertia ixx="8.330654195104487e-6" ixy="-8.209865475908417e-8" ixz="-5.905638484568443e-22" iyy="3.089744677421411e-5" iyz="6.529521828938813e-23" izz="2.713339237758417e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.433 0.114 0" rpy="0 -1.5707963267948966 -3.141592653589793"/>
+      <geometry><mesh filename="meshes/genos_q-UpperArm_L.stl"/></geometry>
+      <material name="UpperArm_L_color"><color rgba="0.11372549086809158 0.125490203499794 0.14901961386203766 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.433 0.114 0" rpy="0 -1.5707963267948966 -3.141592653589793"/>
+      <geometry><mesh filename="meshes/genos_q-UpperArm_L.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Thigh_R">
+    <inertial>
+      <origin xyz="0.11274532696509787 4.490087647076467e-18 -0.0059195039915586395" rpy="0 0 0"/>
+      <mass value="0.35898596869130056"/>
+      <inertia ixx="1.6448328890720463e-4" ixy="2.296359553864645e-20" ixz="-9.403324505129318e-5" iyy="6.192856897245381e-4" iyz="8.081855830183237e-21" izz="5.944986062972891e-4"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.28800000000000003 0 0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Thigh_R.stl"/></geometry>
+      <material name="Thigh_R_color"><color rgba="1 0.3529411852359772 0.12156862765550613 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.28800000000000003 0 0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Thigh_R.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="UpperArm_R">
+    <inertial>
+      <origin xyz="-0.06908621029209447 1.1764574053884001e-4 2.874773340622857e-19" rpy="0 0 0"/>
+      <mass value="0.04385167819374229"/>
+      <inertia ixx="8.330654195104485e-6" ixy="8.209865475908449e-8" ixz="-5.943169060573824e-22" iyy="3.08974467742141e-5" iyz="-1.466525770732389e-22" izz="2.713339237758417e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.433 -0.114 0" rpy="0 -1.5707963267948966 -3.141592653589793"/>
+      <geometry><mesh filename="meshes/genos_q-UpperArm_R.stl"/></geometry>
+      <material name="UpperArm_R_color"><color rgba="0.11372549086809158 0.125490203499794 0.14901961386203766 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.433 -0.114 0" rpy="0 -1.5707963267948966 -3.141592653589793"/>
+      <geometry><mesh filename="meshes/genos_q-UpperArm_R.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Shank_L">
+    <inertial>
+      <origin xyz="0.058522329935603384 -1.3893684839936283e-18 -0.0036653169117180865" rpy="0 0 0"/>
+      <mass value="0.37956520733873783"/>
+      <inertia ixx="1.7714536610500823e-4" ixy="-3.552713678800501e-21" ixz="-4.4593573891276804e-5" iyy="3.314653780637599e-4" iyz="3.0669911055269946e-21" izz="2.9779209692369694e-4"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.163 0 -0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Shank_L.stl"/></geometry>
+      <material name="Shank_L_color"><color rgba="1 0.3529411852359772 0.12156862765550613 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.163 0 -0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Shank_L.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Forearm_L">
+    <inertial>
+      <origin xyz="0.056353321795697416 7.612492247904975e-19 0.009793644175588" rpy="0 0 0"/>
+      <mass value="0.01567725047045831"/>
+      <inertia ixx="1.8525301284023384e-6" ixy="6.960783812303452e-22" ixz="1.408815260031362e-6" iyy="1.0688603164116663e-5" iyz="-1.0777363179798532e-22" izz="1.0653859046177584e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.34800000000000003 0 -0.114" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Forearm_L.stl"/></geometry>
+      <material name="Forearm_L_color"><color rgba="0.11372549086809158 0.125490203499794 0.14901961386203766 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.34800000000000003 0 -0.114" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Forearm_L.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Shank_R">
+    <inertial>
+      <origin xyz="0.058522329935603364 -9.871828702059992e-19 0.0036653169117180917" rpy="0 0 0"/>
+      <mass value="0.37956520733873783"/>
+      <inertia ixx="1.7714536610500823e-4" ixy="1.2212453270876721e-20" ixz="4.459357389127685e-5" iyy="3.3146537806376e-4" iyz="-1.4349632593280148e-20" izz="2.9779209692369694e-4"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.163 0 0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Shank_R.stl"/></geometry>
+      <material name="Shank_R_color"><color rgba="1 0.3529411852359772 0.12156862765550613 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.163 0 0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Shank_R.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Forearm_R">
+    <inertial>
+      <origin xyz="0.05635332179569742 4.412131956628097e-19 -0.009793644175587986" rpy="0 0 0"/>
+      <mass value="0.015677250470458308"/>
+      <inertia ixx="1.852530128402338e-6" ixy="-1.0246103246907473e-21" ixz="-1.408815260031359e-6" iyy="1.0688603164116655e-5" iyz="7.104055762281501e-23" izz="1.065385904617757e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.34800000000000003 0 0.114" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Forearm_R.stl"/></geometry>
+      <material name="Forearm_R_color"><color rgba="0.11372549086809158 0.125490203499794 0.14901961386203766 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.34800000000000003 0 0.114" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Forearm_R.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Foot_L">
+    <inertial>
+      <origin xyz="0.027628120148176644 -0.016310040012536338 0.0013039429050346223" rpy="0 0 0"/>
+      <mass value="0.0761735276693991"/>
+      <inertia ixx="1.4624890877590853e-4" ixy="7.1093912339961894e-6" ixz="-2.68731692867857e-7" iyy="5.063105320470414e-5" iyz="1.3908547121233887e-6" izz="1.1958343809681768e-4"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.038 0 -0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Foot_L.stl"/></geometry>
+      <material name="Foot_L_color"><color rgba="0.11372549086809158 0.125490203499794 0.14901961386203766 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.038 0 -0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Foot_L.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Crank_L">
+    <inertial>
+      <origin xyz="0 -0.0018416672048383804 0.026421549210183987" rpy="0 0 0"/>
+      <mass value="0.03435447713465126"/>
+      <inertia ixx="3.66168857472081e-6" ixy="8.762588610258177e-22" ixz="1.4062690338682373e-21" iyy="2.44482381649182e-6" iyz="1.6313732803066803e-7" izz="5.841660059906926e-6"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.101 0 -0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Crank_L.stl"/></geometry>
+      <material name="Crank_L_color"><color rgba="1 0.3529411852359772 0.12156862765550613 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.101 0 -0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Crank_L.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Foot_R">
+    <inertial>
+      <origin xyz="0.027628120148176658 -0.016310040012536338 -0.0013039429050345855" rpy="0 0 0"/>
+      <mass value="0.07617352766939903"/>
+      <inertia ixx="1.4624890877590823e-4" ixy="7.1093912339961894e-6" ixz="2.687316928678798e-7" iyy="5.063105320470407e-5" iyz="-1.3908547121233603e-6" izz="1.1958343809681745e-4"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.038 0 0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Foot_R.stl"/></geometry>
+      <material name="Foot_R_color"><color rgba="0.11372549086809158 0.125490203499794 0.14901961386203766 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.038 0 0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Foot_R.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Crank_R">
+    <inertial>
+      <origin xyz="-2.3352441941869328e-18 -0.0018416672048383843 -0.026421549210183977" rpy="0 0 0"/>
+      <mass value="0.034354477134651284"/>
+      <inertia ixx="3.661688574720811e-6" ixy="3.3773225219489727e-21" ixz="-4.382889370710002e-22" iyy="2.444823816491821e-6" iyz="-1.6313732803066755e-7" izz="5.841660059906926e-6"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.101 0 0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Crank_R.stl"/></geometry>
+      <material name="Crank_R_color"><color rgba="1 0.3529411852359772 0.12156862765550613 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.101 0 0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Crank_R.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Rod_L">
+    <inertial>
+      <origin xyz="-0.03150000000000001 0 0.035" rpy="0 0 0"/>
+      <mass value="0.0080068829484247"/>
+      <inertia ixx="7.393198479886e-8" ixy="-5.0145641344390094e-23" ixz="1.8258282429493647e-21" iyy="4.867322643482392e-6" iyz="2.642600519073572e-23" izz="4.890722398427586e-6"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.038 0.025 -0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Rod_L.stl"/></geometry>
+      <material name="Rod_L_color"><color rgba="0.7254902124404907 0.7490196228027344 0.7803921699523926 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.038 0.025 -0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Rod_L.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Rod_R">
+    <inertial>
+      <origin xyz="-0.03149999999999996 3.552713678800501e-18 -0.03499999999999999" rpy="0 0 0"/>
+      <mass value="0.008006882948424684"/>
+      <inertia ixx="7.393198479885894e-8" ixy="3.999903116571399e-22" ixz="3.5093326743310144e-22" iyy="4.867322643482373e-6" iyz="4.314889025307742e-23" izz="4.890722398427567e-6"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.038 0.025 0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Rod_R.stl"/></geometry>
+      <material name="Rod_R_color"><color rgba="0.7254902124404907 0.7490196228027344 0.7803921699523926 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.038 0.025 0.062" rpy="1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/genos_q-Rod_R.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="Torso_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="Torso"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <joint name="hip_roll_L" type="revolute">
+    <parent link="Torso"/>
+    <child link="Hip_L"/>
+    <origin xyz="0 0.062 0.34500000000000003" rpy="0 -1.5707963267948966 -3.141592653589793"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.15707963267948966" upper="0.4363323129985824" effort="6" velocity="28"/>
+    <dynamics damping="0.02" friction="0.05"/>
+  </joint>
+  <joint name="shoulder_pitch_L" type="revolute">
+    <parent link="Torso"/>
+    <child link="Shoulder_L"/>
+    <origin xyz="0 0.07 0.433" rpy="0 1.5707963267948966 1.5707963267948966"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.141592653589793" upper="1.0471975511965976" effort="1" velocity="6.8"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <joint name="hip_roll_R" type="revolute">
+    <parent link="Torso"/>
+    <child link="Hip_R"/>
+    <origin xyz="0 -0.062 0.34500000000000003" rpy="0 -1.5707963267948966 -3.141592653589793"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.4363323129985824" upper="0.15707963267948966" effort="6" velocity="28"/>
+    <dynamics damping="0.02" friction="0.05"/>
+  </joint>
+  <joint name="shoulder_pitch_R" type="revolute">
+    <parent link="Torso"/>
+    <child link="Shoulder_R"/>
+    <origin xyz="0 -0.07 0.433" rpy="0 1.5707963267948966 1.5707963267948966"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.141592653589793" upper="1.0471975511965976" effort="1" velocity="6.8"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <joint name="hip_pitch_L" type="revolute">
+    <parent link="Hip_L"/>
+    <child link="Thigh_L"/>
+    <origin xyz="-0.057 0 0" rpy="-1.5707963267948966 0 3.141592653589793"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.9198621771937625" upper="0.7853981633974483" effort="17" velocity="20.35"/>
+    <dynamics damping="0.02" friction="0.05"/>
+  </joint>
+  <joint name="shoulder_roll_L" type="revolute">
+    <parent link="Shoulder_L"/>
+    <child link="UpperArm_L"/>
+    <origin xyz="0 0 0.044" rpy="-1.5707963267948966 0 3.141592653589793"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.08726646259971647" upper="1.7453292519943295" effort="1" velocity="6.8"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <joint name="hip_pitch_R" type="revolute">
+    <parent link="Hip_R"/>
+    <child link="Thigh_R"/>
+    <origin xyz="-0.057 0 0" rpy="-1.5707963267948966 0 3.141592653589793"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.9198621771937625" upper="0.7853981633974483" effort="17" velocity="20.35"/>
+    <dynamics damping="0.02" friction="0.05"/>
+  </joint>
+  <joint name="shoulder_roll_R" type="revolute">
+    <parent link="Shoulder_R"/>
+    <child link="UpperArm_R"/>
+    <origin xyz="0 0 -0.044" rpy="-1.5707963267948966 0 3.141592653589793"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.7453292519943295" upper="0.08726646259971647" effort="1" velocity="6.8"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <joint name="knee_L" type="revolute">
+    <parent link="Thigh_L"/>
+    <child link="Shank_L"/>
+    <origin xyz="0.125 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="0" upper="2.181661564992912" effort="17" velocity="20.35"/>
+    <dynamics damping="0.02" friction="0.05"/>
+  </joint>
+  <joint name="elbow_L" type="revolute">
+    <parent link="UpperArm_L"/>
+    <child link="Forearm_L"/>
+    <origin xyz="-0.085 0 0" rpy="-1.5707963267948966 0 3.141592653589793"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.2689280275926285" upper="0" effort="1" velocity="6.8"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <joint name="knee_R" type="revolute">
+    <parent link="Thigh_R"/>
+    <child link="Shank_R"/>
+    <origin xyz="0.125 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="0" upper="2.181661564992912" effort="17" velocity="20.35"/>
+    <dynamics damping="0.02" friction="0.05"/>
+  </joint>
+  <joint name="elbow_R" type="revolute">
+    <parent link="UpperArm_R"/>
+    <child link="Forearm_R"/>
+    <origin xyz="-0.085 0 0" rpy="-1.5707963267948966 0 3.141592653589793"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.2689280275926285" upper="0" effort="1" velocity="6.8"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <joint name="ankle_L" type="revolute">
+    <parent link="Shank_L"/>
+    <child link="Foot_L"/>
+    <origin xyz="0.125 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.0471975511965976" upper="0.8726646259971648" effort="17" velocity="20.35"/>
+    <dynamics damping="0.02" friction="0.05"/>
+  </joint>
+  <joint name="ankle_motor_L" type="revolute">
+    <parent link="Shank_L"/>
+    <child link="Crank_L"/>
+    <origin xyz="0.062 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.0471975511965976" upper="0.8726646259971648" effort="17" velocity="20.35"/>
+    <dynamics damping="0.02" friction="0.05"/>
+  </joint>
+  <joint name="ankle_R" type="revolute">
+    <parent link="Shank_R"/>
+    <child link="Foot_R"/>
+    <origin xyz="0.125 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.0471975511965976" upper="0.8726646259971648" effort="17" velocity="20.35"/>
+    <dynamics damping="0.02" friction="0.05"/>
+  </joint>
+  <joint name="ankle_motor_R" type="revolute">
+    <parent link="Shank_R"/>
+    <child link="Crank_R"/>
+    <origin xyz="0.062 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.0471975511965976" upper="0.8726646259971648" effort="17" velocity="20.35"/>
+    <dynamics damping="0.02" friction="0.05"/>
+  </joint>
+  <joint name="rod_bot_L" type="revolute">
+    <parent link="Foot_L"/>
+    <child link="Rod_L"/>
+    <origin xyz="0 -0.025 0" rpy="0 0 0"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="1000" velocity="10"/>
+  </joint>
+  <joint name="rod_bot_R" type="revolute">
+    <parent link="Foot_R"/>
+    <child link="Rod_R"/>
+    <origin xyz="0 -0.025 0" rpy="0 0 0"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="1000" velocity="10"/>
+  </joint>
+</robot>

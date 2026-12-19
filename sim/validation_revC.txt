@@ -1,0 +1,37 @@
+[PASS] model mass == CAD export: MJCF 5.42738 kg, URDF 5.42738 kg
+[PASS] 20 actuators (4 RS00, 6 EL05, 2 STS3250, 8 STS3215): nu=20, {'rs00': 4, 'el05': 6, 'sts3250': 2, 'sts3215': 8}
+[PASS] joint limits == CAD: all 24 ranges (20 actuated + 4 passive ankle) match the SolidCraft limits
+[PASS] closed-chain ankle == CAD kinematics: cranks (13.26, 15.00) and (15.92, -15.00) deg -> foot pitch/roll match SolidCraft's loop solve to 0.0000 deg
+[PASS] ankle: two cranks give pitch +/-45 and roll +/-25 deg (bench): foot tracks commanded pitch/roll to 0.00 deg; loop residual 0.000 mm
+[PASS] mass <= 5.6 kg (rev C budget): CAD 5.427 kg incl. 150 g harness/fastener allowance (lumped in the control board) - rev B was ~3.7 kg
+[PASS] height <= 600 mm (rev C budget): 570.0 mm standing straight
+[PASS] below-knee <= 0.75 kg/leg (rev C budget): 706 g/leg = shank incl. 2x EL05 + cranks + rods + cross + foot (rev B 0.47 kg with one RS00)
+[info] mass split: legs 3.42 kg (63%), torso+head+arms 2.01 kg
+[PASS] sign conventions: hip_pitch<0 leg fwd True, knee>0 flexes True, hip_roll_L>0 abducts True, hip_yaw>0 CCW True, ankle_pitch<0 toe up True, shoulder_pitch<0 arm fwd True, shoulder_roll_R<0 abducts True
+[info] leg inertia about hip pitch: rev C 368.4 kg cm^2 vs rev B 258.5 (+43%), rev A 338.0 - the price of two ankle motors on the shank
+[PASS] leg swing at 12S at least as fast as rev B at 8S (bench): hip 0->-60 deg (90%): C 60 / B 64 / A 66 ms; knee 0->90: C 62 / B 76 / A 80 ms
+[info] same rev C hip swing at 8S: 72 ms (12S saves 17%)
+[PASS] arm straight out horizontal <= 40% STS3215 stall: shoulder pitch 0.080 N m (3%), elbow 0.013 N m (stall 2.94 N m @12 V)
+[info] get-up push (estimate): arm horizontal carrying a quarter of the upper body (0.50 kg) at 183 mm: 0.90 N m = 31% of STS3215 stall - get-ups must lever on the legs, not press with the arms
+[PASS] stand keyframe: soles on floor: lowest pad z = -0.000 mm
+[PASS] stand: holds 5 s: torso dz -1.2 mm, tilt 0.66 deg, non-foot contacts none
+[PASS] stand: holding torque <= rated (RS00 5, EL05 1.8, STS 30% stall): hip_yaw_L 0.00, shoulder_pitch_L 0.00, hip_roll_L 0.02, shoulder_roll_L 0.01, hip_pitch_L 0.04, elbow_L 0.00, knee_L 0.74, ankle_a_L 0.20, ankle_b_L 0.23 N m
+[PASS] crouch: holds, upright: tilt 0.81 deg
+[PASS] crouch: knee torque <= RS00 rated 5 N m: knee 1.58 N m static (3.2x rated, 8.8x peak margin)
+[PASS] drop 5 cm: lands and stays upright: tilt 0.66 deg, torso z -1.2 mm vs stand, ankle loop stretch <= 0.28 mm
+[PASS] single-foot stance: holds 5 s on the left foot: lean 17.8 deg, torso tilt 1.35 deg, swing foot clearance >= 47 mm, COM within 2 mm of the foot centre, stance foot slip 0.0 mm, other contacts none
+[PASS] single-foot stance: EL05 hip roll + ankle cranks <= rated: hip_roll_L 0.93, ankle_a_L 0.33, ankle_b_L 0.51, knee_L 1.50, hip_pitch_L 0.33 N m mean (EL05 rated 1.8, peak 6.0; RS00 rated 5)
+[PASS] turn on one foot: stance hip yaw turns the robot >= 20 deg: torso yaw -31.0 deg for a 30 deg hip-yaw command, tilt 4.24 deg, hip yaw torque peak 0.48 N m (STS3250 stall 4.9)
+[info] jump @ 8S nominal 29.6 V: clearance 118 mm, COM rise 179 mm, airborne 308 ms, push-off 64 ms, peak |tau| 14.0 N m, peak |w| 31.1 rad/s (no-load 20.4), bus 837 W = 28.3 A (20 ms mean), spike 104 A (landing), flight tilt 11.9 deg, loop stretch 0.49 mm, lands upright
+[info] jump @ 10S nominal 37.0 V: clearance 133 mm, COM rise 195 mm, airborne 330 ms, push-off 60 ms, peak |tau| 14.0 N m, peak |w| 26.5 rad/s (no-load 25.4), bus 907 W = 24.5 A (20 ms mean), spike 50 A (landing), flight tilt 9.7 deg, loop stretch 0.49 mm, lands upright
+[info] jump @ 12S empty (3.0 V/cell) 36.0 V: clearance 134 mm, COM rise 197 mm, airborne 332 ms, push-off 60 ms, peak |tau| 14.0 N m, peak |w| 29.0 rad/s (no-load 24.8), bus 898 W = 25.0 A (20 ms mean), spike 60 A (landing), flight tilt 10.0 deg, loop stretch 0.49 mm, lands upright
+[info] jump @ 12S nominal 44.4 V: clearance 145 mm, COM rise 205 mm, airborne 350 ms, push-off 56 ms, peak |tau| 13.9 N m, peak |w| 24.6 rad/s (no-load 30.5), bus 961 W = 21.7 A (20 ms mean), spike 28 A (landing), flight tilt 13.7 deg, loop stretch 0.49 mm, lands upright
+[info] jump @ 12S full 50.4 V: clearance 154 mm, COM rise 211 mm, airborne 366 ms, push-off 54 ms, peak |tau| 14.0 N m, peak |w| 25.8 rad/s (no-load 34.6), bus 997 W = 19.8 A (20 ms mean), spike 25 A (landing), flight tilt 23.8 deg, loop stretch 0.95 mm, lands upright
+[PASS] 12S voltage gain: ballistic jump height >= +20% vs the same robot on 8S: take-off COM v_z 1.72 vs 1.52 m/s -> v^2/2g 151 vs 117 mm (+29%); total COM rise from the crouch 205 vs 179 mm (+14%, includes the ~62 mm push stroke that voltage cannot change); 10S 136 mm, 12S full 159 mm
+[PASS] every jump (8S .. 12S full) lands upright with no non-foot contact: 8S nominal tilt 1.8, 10S nominal tilt 1.7, 12S empty tilt 1.7, 12S nominal tilt 2.1, 12S full tilt 2.1 deg after 2.5 s
+[PASS] jump on an empty 12S pack: lift-off >= 10 mm, flight tilt < 15 deg: clearance 134 mm at 36.0 V, flight tilt 10.0 deg
+[PASS] 12S pack current in the jump <= 35 A (P28A 1P continuous), 20 ms average: 20 ms mean: empty 25.0 A, nominal 21.7 A, full 19.8 A (8S would be 28.3 A). Instantaneous peaks are landing-impact spikes (60 A empty, 28 A nominal, 1-2 steps) for the driver bulk capacitors, not the cells. Net QDD power incl. braking regen + copper loss; servos on their own 12 V buck
+[PASS] ankle loop stays closed in the jump (< 1 mm): max rod-length error 0.95 mm over all jumps (soft equality constraint)
+[PASS] runtime estimate: walking >= 60 min on 12S1P P28A: pack 121 Wh x 80% usable; stand 32 W -> 183 min (sim copper loss 1.7 W + 30 W compute/idle); walking 64 W -> 91 min (assumes electrical COT 2.0 at 0.3 m/s - an estimate, not a sim result)
+
+26/26 gates pass
