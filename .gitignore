@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# SolidCraft save backups
+*.sc.bak
+*.bak
+
+# OS / editor
+.DS_Store
+*.swp
